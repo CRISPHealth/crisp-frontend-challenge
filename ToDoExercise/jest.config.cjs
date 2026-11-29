@@ -5,4 +5,4 @@ module.exports = {
     '\\.(css|scss)$': '<rootDir>/src/test/styleMock.ts',
     '\\.(svg|png|jpe?g)$': '<rootDir>/src/test/fileMock.ts',
   },
-};
+}
