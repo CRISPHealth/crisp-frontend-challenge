@@ -56,11 +56,6 @@ describe("initial state", () => {
   const byId = (id) => initial.items.find((t) => t.id === id);
   const today = todayString();
 
-  it("starts with sample items that have unique ids", () => {
-    expect(initial.items).toHaveLength(5);
-    expect(new Set(initial.items.map((t) => t.id)).size).toBe(5);
-  });
-
   it("starts with no draft, no edit in progress and nothing to undo", () => {
     expect(initial).toMatchObject({
       draft: "",
@@ -71,25 +66,6 @@ describe("initial state", () => {
       editDueDate: "",
       lastDeleted: null,
     });
-  });
-
-  it("includes an open item that is already overdue", () => {
-    expect(byId("1").done).toBe(false);
-    expect(byId("1").dueDate < today).toBe(true);
-  });
-
-  it("includes an open item that is due in the future", () => {
-    expect(byId("2").done).toBe(false);
-    expect(byId("2").dueDate > today).toBe(true);
-  });
-
-  it("includes a completed item with a past due date", () => {
-    expect(byId("3").done).toBe(true);
-    expect(byId("3").dueDate < today).toBe(true);
-  });
-
-  it("includes an item with no due date", () => {
-    expect(byId("4").dueDate).toBeNull();
   });
 
   it("gives completed items a completion time after their creation time", () => {
@@ -110,9 +86,9 @@ describe("initial state", () => {
 
   it("produces the expected metrics for the sample data", () => {
     expect(selectMetrics({ todos: initial })).toEqual({
-      completed: 2,
-      open: 3,
-      averageDurationMs: 37.5 * MIN,
+      completed: 0,
+      open: 0,
+      averageDurationMs: null,
     });
   });
 });

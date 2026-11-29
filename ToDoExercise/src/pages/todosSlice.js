@@ -26,13 +26,7 @@ const seed = (id, text, hoursAgo, doneAfterMinutes, dueInDays = null) => {
 };
 
 const initialState = {
-  items: [
-    seed("1", "Reply to Dana about Thursday's schedule", 3, null, -2),
-    seed("2", "Book dentist appointment", 2, null, 3),
-    seed("3", "Pick up dry cleaning", 5, 45, -1),
-    seed("4", "Draft the Q1 project outline", 1, null),
-    seed("5", "Water the plants", 4, 30),
-  ],
+  items: [],
   draft: "",
   draftDueDate: "", // due date chosen for the item being added ("" = none)
   filter: "all", // "all" | "active" | "done"
