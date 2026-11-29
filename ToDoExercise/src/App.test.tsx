@@ -3,5 +3,5 @@ import App from './App';
 
 test('renders the starter heading', () => {
   render(<App />);
-  expect(screen.getByRole('heading', { name: /vite \+ react/i })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: /to do list/i })).toBeInTheDocument();
 });
