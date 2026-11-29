@@ -1,8 +1,7 @@
 import "./NavBar.css";
 
 const LINKS = [
-  { path: "/", label: "Home" },
-  { path: "/todos", label: "To-do" },
+  { path: "/", label: "To-do" },
   { path: "/metrics", label: "Metrics" },
 ];
 

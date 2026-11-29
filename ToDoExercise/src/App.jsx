@@ -2,13 +2,11 @@ import { useEffect, useState } from "react";
 import { Provider } from "react-redux";
 import { store } from "./store";
 import NavBar from "./pages/NavBar";
-import HomePage from "./pages/HomePage";
 import TodoPage from "./pages/TodoPage";
 import MetricsPage from "./pages/MetricsPage";
 
 const ROUTES = {
-  "/": HomePage,
-  "/todos": TodoPage,
+  "/": TodoPage,
   "/metrics": MetricsPage,
 };
 
