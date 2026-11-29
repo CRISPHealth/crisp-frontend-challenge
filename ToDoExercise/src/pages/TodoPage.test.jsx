@@ -387,16 +387,16 @@ describe("TodoPage", () => {
     });
 
     it("does not show the mark on the due date itself", () => {
-      renderPage([{ id: "1", text: "Due today", done: false, dueDate: todayString() }]);
-      expect(within(itemFor("Due today")).getByText(/^Due/)).toBeInTheDocument();
-      expect(overdueMark("Due today")).not.toBeInTheDocument();
+      renderPage([{ id: "1", text: "Submit taxes", done: false, dueDate: todayString() }]);
+      expect(within(itemFor("Submit taxes")).getByText(/^Due/)).toBeInTheDocument();
+      expect(overdueMark("Submit taxes")).not.toBeInTheDocument();
     });
 
     it("shows the mark for an item that was due yesterday", () => {
       const d = new Date();
       d.setDate(d.getDate() - 1);
-      renderPage([{ id: "1", text: "Due yesterday", done: false, dueDate: toDateString(d) }]);
-      expect(overdueMark("Due yesterday")).toBeInTheDocument();
+      renderPage([{ id: "1", text: "Renew passport", done: false, dueDate: toDateString(d) }]);
+      expect(overdueMark("Renew passport")).toBeInTheDocument();
     });
 
     it("removes the mark when the item is completed and restores it when reopened", async () => {
@@ -433,6 +433,46 @@ describe("TodoPage", () => {
       await user.type(input(), "Pay rent{Enter}");
 
       expect(within(itemFor("Pay rent")).queryByText(/^Due/)).not.toBeInTheDocument();
+    });
+
+    it("adds an item when Enter is pressed in the due date field", async () => {
+      const { user } = renderPage([]);
+      await user.type(input(), "Pay rent");
+      fireEvent.change(screen.getByLabelText("Due date"), { target: { value: FUTURE } });
+      await user.type(screen.getByLabelText("Due date"), "{Enter}");
+
+      expect(within(itemFor("Pay rent")).getByText(/^Due.*2999/)).toBeInTheDocument();
+    });
+
+    it("saves when Enter is pressed in the edit date field", async () => {
+      const { user } = renderPage(withDates);
+      await user.click(editButton("No date"));
+      fireEvent.change(editDate("No date"), { target: { value: FUTURE } });
+      await user.type(editDate("No date"), "{Enter}");
+
+      expect(within(itemFor("No date")).getByText(/^Due.*2999/)).toBeInTheDocument();
+      expect(screen.queryByRole("textbox", { name: /^Rename/ })).not.toBeInTheDocument();
+    });
+
+    it("cancels when Escape is pressed in the edit date field", async () => {
+      const { user } = renderPage(withDates);
+      await user.click(editButton("Future task"));
+      fireEvent.change(editDate("Future task"), { target: { value: PAST } });
+      await user.type(editDate("Future task"), "{Escape}");
+
+      expect(within(itemFor("Future task")).getByText(/^Due.*2999/)).toBeInTheDocument();
+      expect(overdueMark("Future task")).not.toBeInTheDocument();
+    });
+
+    it("saves a new name and a new due date together", async () => {
+      const { user } = renderPage(withDates);
+      await user.click(editButton("No date"));
+      await user.clear(screen.getByRole("textbox", { name: 'Rename "No date"' }));
+      await user.type(screen.getByRole("textbox", { name: 'Rename "No date"' }), "Renamed task");
+      fireEvent.change(editDate("No date"), { target: { value: FUTURE } });
+      await user.click(save("No date"));
+
+      expect(within(itemFor("Renamed task")).getByText(/^Due.*2999/)).toBeInTheDocument();
     });
 
     it("shows the current due date in the edit field", async () => {
@@ -570,6 +610,32 @@ describe("TodoPage", () => {
       await user.click(undo());
       expect(screen.getByText("Write report")).toBeInTheDocument();
       expect(screen.queryByText("Buy milk")).not.toBeInTheDocument();
+      expect(notice()).not.toBeInTheDocument();
+    });
+
+    it("keeps the item being edited open when another item is deleted", async () => {
+      const { user } = renderPage();
+      await user.click(screen.getByRole("button", { name: 'Edit "Buy milk"' }));
+      await user.click(del("Write report"));
+
+      expect(screen.getByRole("textbox", { name: 'Rename "Buy milk"' })).toBeInTheDocument();
+      expect(notice()).toHaveTextContent('Deleted "Write report"');
+    });
+
+    it("keeps the undo available after an item is added", async () => {
+      const { user } = renderPage();
+      await user.click(del("Buy milk"));
+      await user.type(input(), "Walk the dog{Enter}");
+      await user.click(undo());
+
+      expect(screen.getByText("Buy milk")).toBeInTheDocument();
+      expect(screen.getByText("Walk the dog")).toBeInTheDocument();
+    });
+
+    it("does not offer an undo for Clear completed", async () => {
+      const { user } = renderPage();
+      await user.click(screen.getByRole("button", { name: "Clear completed" }));
+
       expect(notice()).not.toBeInTheDocument();
     });
 
