@@ -1,10 +1,20 @@
-import { Typography } from '@mui/material'
+import { Paper, Stack, Typography } from '@mui/material'
+import AddTaskForm from './AddTaskForm'
+import TaskList from './TaskList'
+import UndoRedoBar from './UndoRedoBar'
 
 function TodoPage() {
   return (
-    <Typography variant="h5" component="h2" gutterBottom>
-      Tasks
-    </Typography>
+    <Stack spacing={2}>
+      <Typography variant="h5" component="h2">
+        Tasks
+      </Typography>
+      <AddTaskForm />
+      <UndoRedoBar />
+      <Paper variant="outlined">
+        <TaskList />
+      </Paper>
+    </Stack>
   )
 }
 
