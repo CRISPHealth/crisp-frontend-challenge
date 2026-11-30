@@ -7,6 +7,9 @@ import { BrowserRouter } from 'react-router-dom'
 import App from './App'
 import { setupStore } from './store'
 import { theme } from './app/theme'
+import '@fontsource/roboto/400.css'
+import '@fontsource/roboto/500.css'
+import '@fontsource/roboto/700.css'
 
 const store = setupStore()
 

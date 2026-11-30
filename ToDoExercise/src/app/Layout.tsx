@@ -18,25 +18,35 @@ function Layout() {
   return (
     <>
       <AppBar position="static">
-        <Toolbar>
-          <Typography variant="h6" component="h1" sx={{ flexGrow: 1 }}>
+        <Toolbar variant="dense" sx={{ justifyContent: 'center' }}>
+          <Typography variant="h6" component="h1">
             To Do List
           </Typography>
-          <Tabs
-            value={currentTab}
-            textColor="inherit"
-            indicatorColor="secondary"
-          >
-            <Tab label="Tasks" value="/" component={RouterLink} to="/" />
-            <Tab
-              label="Metrics"
-              value="/metrics"
-              component={RouterLink}
-              to="/metrics"
-            />
-          </Tabs>
         </Toolbar>
       </AppBar>
+
+      <Box
+        component="nav"
+        aria-label="Pages"
+        sx={{ bgcolor: 'grey.300', px: 2 }}
+      >
+        <Tabs value={currentTab} centered sx={{ minHeight: 40 }}>
+          <Tab
+            label="Tasks"
+            value="/"
+            component={RouterLink}
+            to="/"
+            sx={{ minHeight: 40 }}
+          />
+          <Tab
+            label="Metrics"
+            value="/metrics"
+            component={RouterLink}
+            to="/metrics"
+            sx={{ minHeight: 40 }}
+          />
+        </Tabs>
+      </Box>
 
       <Container maxWidth="sm" sx={{ py: 4 }}>
         <Suspense

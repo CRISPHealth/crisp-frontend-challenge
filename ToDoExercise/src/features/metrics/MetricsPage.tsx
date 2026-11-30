@@ -6,6 +6,7 @@ import {
   selectOpenCount,
 } from '../../store/selectors'
 import { formatDuration } from '../../utils/formatDuration'
+import PageCard from '../../app/PageCard'
 
 type MetricCardProps = { label: string; value: string | number }
 
@@ -35,10 +36,7 @@ function MetricsPage() {
   const averageMs = useAppSelector(selectAverageDurationMs)
 
   return (
-    <Stack spacing={2}>
-      <Typography variant="h5" component="h2">
-        Metrics
-      </Typography>
+    <PageCard title="Metrics">
       <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
         <MetricCard label="Tasks completed" value={completed} />
         <MetricCard label="Open tasks" value={open} />
@@ -47,7 +45,7 @@ function MetricsPage() {
           value={formatDuration(averageMs)}
         />
       </Stack>
-    </Stack>
+    </PageCard>
   )
 }
 
