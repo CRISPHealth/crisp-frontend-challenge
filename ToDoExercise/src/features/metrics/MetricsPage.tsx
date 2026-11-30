@@ -11,7 +11,12 @@ type MetricCardProps = { label: string; value: string | number }
 
 function MetricCard({ label, value }: MetricCardProps) {
   return (
-    <Card variant="outlined" sx={{ flex: 1 }}>
+    <Card
+      component="section"
+      aria-label={label}
+      variant="outlined"
+      sx={{ flex: 1 }}
+    >
       <CardContent>
         <Typography variant="body2" color="text.secondary">
           {label}
