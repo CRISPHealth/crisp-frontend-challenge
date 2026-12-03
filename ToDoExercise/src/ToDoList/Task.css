@@ -26,3 +26,8 @@
 .task-row--dimmed {
   opacity: 0.4;
 }
+
+.task-row button {
+  width: 110px;
+  text-align: center;
+}
