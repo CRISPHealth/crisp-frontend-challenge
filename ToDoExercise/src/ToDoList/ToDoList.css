@@ -1,0 +1,12 @@
+.todo-form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.todo-list {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}

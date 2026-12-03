@@ -1,0 +1,15 @@
+.task-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.task-name {
+  flex: 1;
+  font-size: 1.25rem;
+}
+
+.task-name--completed {
+  text-decoration: line-through;
+  opacity: 0.65;
+}
