@@ -1,7 +1,9 @@
 import './App.css';
+import { Suspense, lazy } from 'react';
 import { BrowserRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
-import ToDoList from './ToDoList/ToDoList.jsx';
-import Metrics from './Metrics/Metrics.jsx';
+
+const ToDoList = lazy(() => import('./ToDoList/ToDoList.jsx'));
+const Metrics = lazy(() => import('./Metrics/Metrics.jsx'));
 
 function AppContent() {
   const location = useLocation();
@@ -18,10 +20,12 @@ function AppContent() {
       >
         {isMetrics ? 'ToDo List' : 'Metrics'}
       </button>
-      <Routes>
-        <Route path="/" element={<ToDoList />} />
-        <Route path="/metrics" element={<Metrics />} />
-      </Routes>
+      <Suspense fallback={<div>Loading...</div>}>
+        <Routes>
+          <Route path="/" element={<ToDoList />} />
+          <Route path="/metrics" element={<Metrics />} />
+        </Routes>
+      </Suspense>
     </div>
   );
 }

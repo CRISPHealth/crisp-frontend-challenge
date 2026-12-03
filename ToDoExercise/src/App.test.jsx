@@ -35,32 +35,32 @@ describe('App', () => {
     window.history.pushState({}, '', '/');
   });
 
-  test('toggles between To Do List and Metrics views', () => {
+  test('toggles between To Do List and Metrics views', async () => {
     renderApp();
 
     expect(screen.getByRole('heading', { name: 'To Do List' })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Metrics' }));
     expect(screen.getByRole('heading', { name: 'Metrics' })).toBeInTheDocument();
-    expect(screen.getByText('Tasks completed:')).toBeInTheDocument();
+    expect(await screen.findByText('Tasks completed:')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'ToDo List' }));
     expect(screen.getByRole('heading', { name: 'To Do List' })).toBeInTheDocument();
   });
 
-  test('preserves tasks when navigating between views', () => {
+  test('preserves tasks when navigating between views', async () => {
     renderApp();
 
-    fireEvent.change(screen.getByPlaceholderText('New task'), {
+    fireEvent.change(await screen.findByPlaceholderText('New task'), {
       target: { value: 'Persistent task' },
     });
     fireEvent.click(screen.getByRole('button', { name: 'Add' }));
     expect(screen.getByText('Persistent task')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Metrics' }));
-    expect(screen.getByText('Open tasks:').nextSibling).toHaveTextContent('1');
+    expect((await screen.findByText('Open tasks:')).nextSibling).toHaveTextContent('1');
 
     fireEvent.click(screen.getByRole('button', { name: 'ToDo List' }));
-    expect(screen.getByText('Persistent task')).toBeInTheDocument();
+    expect(await screen.findByText('Persistent task')).toBeInTheDocument();
   });
 });
