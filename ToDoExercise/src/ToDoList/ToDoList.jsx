@@ -6,6 +6,7 @@ import {
   addTask,
   deleteTask,
   editTaskName,
+  redo,
   toggleComplete,
   undo,
 } from '../store/tasksSlice';
@@ -15,6 +16,7 @@ export default function ToDoList() {
   const dispatch = useDispatch();
   const tasks = useSelector((state) => state.tasks.tasks);
   const history = useSelector((state) => state.tasks.history);
+  const redoHistory = useSelector((state) => state.tasks.redoHistory);
 
   function handleAddTask(e) {
     e.preventDefault();
@@ -42,6 +44,9 @@ export default function ToDoList() {
         </button>
         <button type="button" onClick={() => dispatch(undo())} disabled={history.length === 0}>
           Undo
+        </button>
+        <button type="button" onClick={() => dispatch(redo())} disabled={redoHistory.length === 0}>
+          Redo
         </button>
       </form>
 

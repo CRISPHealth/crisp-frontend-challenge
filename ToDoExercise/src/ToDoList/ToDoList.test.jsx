@@ -75,6 +75,11 @@ describe('ToDoList', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
     expect(screen.queryByText('Temporary task')).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Undo' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Redo' })).toBeEnabled();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Redo' }));
+    expect(screen.getByText('Temporary task')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Redo' })).toBeDisabled();
   });
 
   test('deletes a task and restores it on Undo', () => {

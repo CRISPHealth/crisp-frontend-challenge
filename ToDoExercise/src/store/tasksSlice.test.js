@@ -2,6 +2,7 @@ import tasksReducer, {
   addTask,
   deleteTask,
   editTaskName,
+  redo,
   toggleComplete,
   undo,
 } from './tasksSlice';
@@ -22,6 +23,7 @@ describe('tasksSlice', () => {
     expect(tasksReducer(undefined, { type: 'unknown' })).toEqual({
       tasks: [],
       history: [],
+      redoHistory: [],
     });
   });
 
@@ -82,7 +84,24 @@ describe('tasksSlice', () => {
   });
 
   test('undo on empty history is a no-op', () => {
-    const initial = { tasks: [], history: [] };
+    const initial = { tasks: [], history: [], redoHistory: [] };
     expect(tasksReducer(initial, undo())).toEqual(initial);
+  });
+
+  test('redo re-applies undone add and delete actions', () => {
+    let state = tasksReducer(undefined, addTask('Task 1'));
+    state = tasksReducer(state, undo());
+    expect(state.tasks).toHaveLength(0);
+
+    state = tasksReducer(state, redo());
+    expect(state.tasks.map((t) => t.name)).toEqual(['Task 1']);
+
+    const id = state.tasks[0].id;
+    state = tasksReducer(state, deleteTask(id));
+    state = tasksReducer(state, undo());
+    expect(state.tasks).toHaveLength(1);
+
+    state = tasksReducer(state, redo());
+    expect(state.tasks).toHaveLength(0);
   });
 });

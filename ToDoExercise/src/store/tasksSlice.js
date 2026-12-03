@@ -3,6 +3,7 @@ import { createSlice } from '@reduxjs/toolkit';
 const initialState = {
   tasks: [],
   history: [],
+  redoHistory: [],
 };
 
 const tasksSlice = createSlice({
@@ -22,6 +23,7 @@ const tasksSlice = createSlice({
       };
       state.tasks.push(newTask);
       state.history.push({ type: 'add', task: newTask });
+      state.redoHistory = [];
     },
     toggleComplete(state, action) {
       const task = state.tasks.find((t) => t.id === action.payload);
@@ -47,6 +49,7 @@ const tasksSlice = createSlice({
 
       const [deletedTask] = state.tasks.splice(index, 1);
       state.history.push({ type: 'delete', task: deletedTask, index });
+      state.redoHistory = [];
     },
     undo(state) {
       if (state.history.length === 0) return;
@@ -58,9 +61,21 @@ const tasksSlice = createSlice({
         const insertIndex = Math.min(lastAction.index, state.tasks.length);
         state.tasks.splice(insertIndex, 0, lastAction.task);
       }
+      state.redoHistory.push(lastAction);
+    },
+    redo(state) {
+      if (state.redoHistory.length === 0) return;
+
+      const actionToRedo = state.redoHistory.pop();
+      if (actionToRedo.type === 'add') {
+        state.tasks.push(actionToRedo.task);
+      } else if (actionToRedo.type === 'delete') {
+        state.tasks = state.tasks.filter((t) => t.id !== actionToRedo.task.id);
+      }
+      state.history.push(actionToRedo);
     },
   },
 });
 
-export const { addTask, toggleComplete, editTaskName, deleteTask, undo } = tasksSlice.actions;
+export const { addTask, toggleComplete, editTaskName, deleteTask, undo, redo } = tasksSlice.actions;
 export default tasksSlice.reducer;
