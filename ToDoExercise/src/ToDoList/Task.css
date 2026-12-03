@@ -2,14 +2,23 @@
   display: flex;
   align-items: center;
   gap: 12px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  padding: 8px 12px;
 }
 
 .task-name {
   flex: 1;
   font-size: 1.25rem;
+  text-align: left;
 }
 
 .task-name--completed {
   text-decoration: line-through;
   opacity: 0.65;
+}
+
+.task-edit-input {
+  flex: 1;
+  min-width: 0;
 }

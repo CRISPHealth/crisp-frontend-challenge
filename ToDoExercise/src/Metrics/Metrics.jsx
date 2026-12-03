@@ -1,3 +1,4 @@
+import './Metrics.css';
 import { useSelector } from 'react-redux';
 
 export default function Metrics() {
@@ -15,12 +16,18 @@ export default function Metrics() {
       : null;
 
   return (
-    <div>
-      <div>Tasks completed: {completedTasks.length}</div>
-      <div>Open tasks: {openTasksCount}</div>
-      <div>
-        Avg. duration for completed task:{' '}
-        {avgDurationSeconds !== null ? `${avgDurationSeconds}s` : 'N/A'}
+    <div className="metrics-list">
+      <div className="metrics-row">
+        <span>Tasks completed:</span>
+        <span>{completedTasks.length}</span>
+      </div>
+      <div className="metrics-row">
+        <span>Open tasks:</span>
+        <span>{openTasksCount}</span>
+      </div>
+      <div className="metrics-row">
+        <span>Avg. duration for completed task:</span>
+        <span>{avgDurationSeconds !== null ? `${avgDurationSeconds}s` : 'N/A'}</span>
       </div>
     </div>
   );

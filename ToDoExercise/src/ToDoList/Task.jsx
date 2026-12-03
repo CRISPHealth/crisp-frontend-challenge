@@ -24,11 +24,14 @@ export default function Task({ id, name, completed, onToggleComplete, onEditTask
     }
   }
 
+  const displayName = name.length > 70 ? `${name.slice(0, 70)}...` : name;
+
   return (
     <div className='task-row'>
       {isEditing ? (
         <input
           type="text"
+          className="task-edit-input"
           value={draftName}
           onChange={(e) => setDraftName(e.target.value)}
           onKeyDown={(e) => {
@@ -36,7 +39,7 @@ export default function Task({ id, name, completed, onToggleComplete, onEditTask
           }}
         />
       ) : (
-        <span className={nameClass(completed)}>{name}</span>
+        <span className={nameClass(completed)}>{displayName}</span>
       )}
       <button type="button" onClick={handleEditToggle}>{isEditing ? 'Save' : 'Edit'}</button>
       <button type="button" onClick={() => onToggleComplete(id)}>{completed ? 'Undo' : 'Complete'}
