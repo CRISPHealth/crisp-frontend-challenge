@@ -1,0 +1,88 @@
+import tasksReducer, {
+  addTask,
+  deleteTask,
+  editTaskName,
+  toggleComplete,
+  undo,
+} from './tasksSlice';
+
+describe('tasksSlice', () => {
+  let idCounter = 0;
+
+  beforeAll(() => {
+    Object.defineProperty(globalThis, 'crypto', {
+      value: {
+        randomUUID: () => `slice-test-id-${++idCounter}`,
+      },
+      configurable: true,
+    });
+  });
+
+  test('returns initial state', () => {
+    expect(tasksReducer(undefined, { type: 'unknown' })).toEqual({
+      tasks: [],
+      history: [],
+    });
+  });
+
+  test('addTask trims name, sets timestamps, and records history', () => {
+    const state = tasksReducer(undefined, addTask('  Learn Redux  '));
+
+    expect(state.tasks).toHaveLength(1);
+    expect(state.tasks[0]).toMatchObject({
+      name: 'Learn Redux',
+      completed: false,
+      completedAt: null,
+    });
+    expect(typeof state.tasks[0].createdAt).toBe('number');
+    expect(state.history).toHaveLength(1);
+    expect(state.history[0].type).toBe('add');
+  });
+
+  test('addTask ignores blank/whitespace-only names', () => {
+    const state = tasksReducer(undefined, addTask('   '));
+    expect(state.tasks).toHaveLength(0);
+    expect(state.history).toHaveLength(0);
+  });
+
+  test('toggleComplete sets completedAt when completed and clears it when undone', () => {
+    let state = tasksReducer(undefined, addTask('Task 1'));
+    const taskId = state.tasks[0].id;
+
+    state = tasksReducer(state, toggleComplete(taskId));
+    expect(state.tasks[0].completed).toBe(true);
+    expect(typeof state.tasks[0].completedAt).toBe('number');
+
+    state = tasksReducer(state, toggleComplete(taskId));
+    expect(state.tasks[0].completed).toBe(false);
+    expect(state.tasks[0].completedAt).toBeNull();
+  });
+
+  test('editTaskName updates name and ignores blank names', () => {
+    let state = tasksReducer(undefined, addTask('Original'));
+    const taskId = state.tasks[0].id;
+
+    state = tasksReducer(state, editTaskName({ id: taskId, name: '   ' }));
+    expect(state.tasks[0].name).toBe('Original');
+
+    state = tasksReducer(state, editTaskName({ id: taskId, name: '  Updated  ' }));
+    expect(state.tasks[0].name).toBe('Updated');
+  });
+
+  test('deleteTask removes task and undo restores it at original index', () => {
+    let state = tasksReducer(undefined, addTask('First'));
+    state = tasksReducer(state, addTask('Second'));
+    const firstId = state.tasks[0].id;
+
+    state = tasksReducer(state, deleteTask(firstId));
+    expect(state.tasks.map((t) => t.name)).toEqual(['Second']);
+
+    state = tasksReducer(state, undo());
+    expect(state.tasks.map((t) => t.name)).toEqual(['First', 'Second']);
+  });
+
+  test('undo on empty history is a no-op', () => {
+    const initial = { tasks: [], history: [] };
+    expect(tasksReducer(initial, undo())).toEqual(initial);
+  });
+});
