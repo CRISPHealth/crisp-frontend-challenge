@@ -41,3 +41,15 @@
   background-color: #c62828;
   color: #ffffff;
 }
+
+.task-due-date {
+  cursor: pointer;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  padding: 4px 10px;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.task-due-date--overdue {
+  color: #c62828;
+}

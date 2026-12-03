@@ -13,6 +13,10 @@ export default function Metrics() {
 
   const completedTasks = filteredTasks.filter((task) => task.completed);
   const openTasksCount = filteredTasks.length - completedTasks.length;
+  const todayStr = new Date().toLocaleDateString('en-CA');
+  const pastDueCount = filteredTasks.filter(
+    (task) => task.dueDate && task.dueDate < todayStr
+  ).length;
 
   const durations = completedTasks
     .filter((task) => typeof task.createdAt === 'number' && typeof task.completedAt === 'number')
@@ -47,6 +51,10 @@ export default function Metrics() {
       <div className="metrics-row">
         <span>Open tasks:</span>
         <span>{openTasksCount}</span>
+      </div>
+      <div className="metrics-row">
+        <span>Tasks past due:</span>
+        <span>{pastDueCount}</span>
       </div>
       <div className="metrics-row">
         <span>Avg. duration for completed task:</span>

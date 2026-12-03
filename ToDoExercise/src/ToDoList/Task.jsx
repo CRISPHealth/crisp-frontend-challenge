@@ -8,13 +8,16 @@ export default function Task({
   completed,
   category = 'No Category',
   categories = ['No Category'],
+  dueDate = null,
   dimmed = false,
   onToggleComplete,
   onEditTaskName,
   onDeleteTask,
   onChangeCategory = () => {},
+  onChangeDueDate = () => {},
 }) {
   const [isEditing, setIsEditing] = useState(false);
+  const [isEditingDueDate, setIsEditingDueDate] = useState(false);
   const [draftName, setDraftName] = useState(name);
 
   function handleSave() {
@@ -36,6 +39,8 @@ export default function Task({
   }
 
   const displayName = name.length > 70 ? `${name.slice(0, 70)}...` : name;
+  const todayStr = new Date().toLocaleDateString('en-CA');
+  const isOverdue = Boolean(dueDate && dueDate < todayStr);
 
   return (
     <div className={dimmed ? 'task-row task-row--dimmed' : 'task-row'}>
@@ -52,6 +57,26 @@ export default function Task({
       ) : (
         <span className={nameClass(completed)} onDoubleClick={handleEditToggle}>
           {displayName}
+        </span>
+      )}
+      {isEditingDueDate ? (
+        <input
+          type="date"
+          aria-label="Due date"
+          value={dueDate || ''}
+          onChange={(e) => {
+            onChangeDueDate(id, e.target.value || null);
+            setIsEditingDueDate(false);
+          }}
+          onBlur={() => setIsEditingDueDate(false)}
+          autoFocus
+        />
+      ) : (
+        <span
+          className={isOverdue ? 'task-due-date task-due-date--overdue' : 'task-due-date'}
+          onClick={() => setIsEditingDueDate(true)}
+        >
+          {dueDate || 'No due date'}
         </span>
       )}
       <select
@@ -94,8 +119,10 @@ Task.propTypes = {
   id: PropTypes.string.isRequired,
   category: PropTypes.string,
   categories: PropTypes.arrayOf(PropTypes.string),
+  dueDate: PropTypes.string,
   dimmed: PropTypes.bool,
   onChangeCategory: PropTypes.func,
+  onChangeDueDate: PropTypes.func,
   name: PropTypes.string.isRequired,
   completed: PropTypes.bool.isRequired,
   createdAt: PropTypes.number.isRequired,

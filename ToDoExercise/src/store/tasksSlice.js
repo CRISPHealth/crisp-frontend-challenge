@@ -20,6 +20,7 @@ const tasksSlice = createSlice({
         name: trimmed,
         completed: false,
         category: 'No Category',
+        dueDate: null,
         createdAt: Date.now(),
         completedAt: null,
       };
@@ -65,6 +66,13 @@ const tasksSlice = createSlice({
         task.category = category;
       }
     },
+    changeTaskDueDate(state, action) {
+      const { id, dueDate } = action.payload;
+      const task = state.tasks.find((t) => t.id === id);
+      if (task) {
+        task.dueDate = dueDate || null;
+      }
+    },
     undo(state) {
       if (state.history.length === 0) return;
 
@@ -98,6 +106,7 @@ export const {
   deleteTask,
   addCategory,
   changeTaskCategory,
+  changeTaskDueDate,
   undo,
   redo,
 } = tasksSlice.actions;

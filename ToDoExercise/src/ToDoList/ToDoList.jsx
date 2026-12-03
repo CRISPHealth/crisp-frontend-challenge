@@ -7,6 +7,7 @@ import {
   addCategory,
   addTask,
   changeTaskCategory,
+  changeTaskDueDate,
   deleteTask,
   editTaskName,
   redo,
@@ -91,11 +92,13 @@ export default function ToDoList() {
               completed={task.completed}
               category={task.category}
               categories={categories}
+              dueDate={task.dueDate}
               dimmed={Boolean(filterCategory && task.category !== filterCategory)}
               onToggleComplete={(id) => dispatch(toggleComplete(id))}
               onEditTaskName={(id, name) => dispatch(editTaskName({ id, name }))}
               onDeleteTask={(id) => dispatch(deleteTask(id))}
               onChangeCategory={(id, category) => dispatch(changeTaskCategory({ id, category }))}
+              onChangeDueDate={(id, dueDate) => dispatch(changeTaskDueDate({ id, dueDate }))}
             />
           </div>
         ))}
