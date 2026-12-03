@@ -50,7 +50,9 @@ export default function Task({
           }}
         />
       ) : (
-        <span className={nameClass(completed)}>{displayName}</span>
+        <span className={nameClass(completed)} onDoubleClick={handleEditToggle}>
+          {displayName}
+        </span>
       )}
       <select
         aria-label="Category"
