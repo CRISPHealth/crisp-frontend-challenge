@@ -2,7 +2,18 @@ import './Task.css';
 import { useState } from 'react';
 import PropTypes from 'prop-types';
 
-export default function Task({ id, name, completed, onToggleComplete, onEditTaskName, onDeleteTask }) {
+export default function Task({
+  id,
+  name,
+  completed,
+  category = 'No Category',
+  categories = ['No Category'],
+  dimmed = false,
+  onToggleComplete,
+  onEditTaskName,
+  onDeleteTask,
+  onChangeCategory = () => {},
+}) {
   const [isEditing, setIsEditing] = useState(false);
   const [draftName, setDraftName] = useState(name);
 
@@ -27,7 +38,7 @@ export default function Task({ id, name, completed, onToggleComplete, onEditTask
   const displayName = name.length > 70 ? `${name.slice(0, 70)}...` : name;
 
   return (
-    <div className='task-row'>
+    <div className={dimmed ? 'task-row task-row--dimmed' : 'task-row'}>
       {isEditing ? (
         <input
           type="text"
@@ -41,6 +52,17 @@ export default function Task({ id, name, completed, onToggleComplete, onEditTask
       ) : (
         <span className={nameClass(completed)}>{displayName}</span>
       )}
+      <select
+        aria-label="Category"
+        value={category}
+        onChange={(e) => onChangeCategory(id, e.target.value)}
+      >
+        {categories.map((cat) => (
+          <option key={cat} value={cat}>
+            {cat}
+          </option>
+        ))}
+      </select>
       <button type="button" onClick={handleEditToggle}>{isEditing ? 'Save' : 'Edit'}</button>
       <button type="button" onClick={() => onToggleComplete(id)}>{completed ? 'Undo' : 'Complete'}
       </button>
@@ -57,6 +79,10 @@ function nameClass(completed) {
 
 Task.propTypes = {
   id: PropTypes.string.isRequired,
+  category: PropTypes.string,
+  categories: PropTypes.arrayOf(PropTypes.string),
+  dimmed: PropTypes.bool,
+  onChangeCategory: PropTypes.func,
   name: PropTypes.string.isRequired,
   completed: PropTypes.bool.isRequired,
   createdAt: PropTypes.number.isRequired,

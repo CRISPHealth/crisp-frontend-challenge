@@ -113,4 +113,39 @@ describe('ToDoList', () => {
     const taskNames = screen.getAllByText(/task$/).map((el) => el.textContent);
     expect(taskNames).toEqual(['Second task', 'First task']);
   });
+
+  test('filters by category, dims other categories, and orders into 4 groups', () => {
+    renderWithStore();
+
+    fireEvent.change(screen.getByPlaceholderText('New category'), {
+      target: { value: 'Work' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Add Category' }));
+
+    const taskInput = screen.getByPlaceholderText('New task');
+    for (const name of ['Work Open', 'Work Done', 'Other Open', 'Other Done']) {
+      fireEvent.change(taskInput, { target: { value: name } });
+      fireEvent.click(screen.getByRole('button', { name: 'Add' }));
+    }
+
+    const categorySelects = screen.getAllByRole('combobox', { name: 'Category' });
+    fireEvent.change(categorySelects[0], { target: { value: 'Work' } });
+    fireEvent.change(categorySelects[1], { target: { value: 'Work' } });
+
+    const completeButtons = screen.getAllByRole('button', { name: 'Complete' });
+    fireEvent.click(completeButtons[1]);
+    fireEvent.click(completeButtons[3]);
+
+    fireEvent.change(screen.getByLabelText('Filter by:'), {
+      target: { value: 'Work' },
+    });
+
+    const orderedNames = screen
+      .getAllByText(/^(Work|Other) (Open|Done)$/)
+      .map((el) => el.textContent);
+    expect(orderedNames).toEqual(['Work Open', 'Work Done', 'Other Open', 'Other Done']);
+
+    expect(screen.getByText('Work Open').closest('.task-row')).not.toHaveClass('task-row--dimmed');
+    expect(screen.getByText('Other Open').closest('.task-row')).toHaveClass('task-row--dimmed');
+  });
 });

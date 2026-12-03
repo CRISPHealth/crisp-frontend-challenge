@@ -1,5 +1,7 @@
 import tasksReducer, {
+  addCategory,
   addTask,
+  changeTaskCategory,
   deleteTask,
   editTaskName,
   redo,
@@ -22,6 +24,7 @@ describe('tasksSlice', () => {
   test('returns initial state', () => {
     expect(tasksReducer(undefined, { type: 'unknown' })).toEqual({
       tasks: [],
+      categories: ['No Category'],
       history: [],
       redoHistory: [],
     });
@@ -103,5 +106,21 @@ describe('tasksSlice', () => {
 
     state = tasksReducer(state, redo());
     expect(state.tasks).toHaveLength(0);
+  });
+
+  test('addCategory adds unique non-empty categories and changeTaskCategory updates task', () => {
+    let state = tasksReducer(undefined, addCategory('Work'));
+    state = tasksReducer(state, addCategory('Work'));
+    state = tasksReducer(state, addCategory('   '));
+    expect(state.categories).toEqual(['No Category', 'Work']);
+
+    state = tasksReducer(state, addTask('Finish report'));
+    expect(state.tasks[0].category).toBe('No Category');
+
+    state = tasksReducer(
+      state,
+      changeTaskCategory({ id: state.tasks[0].id, category: 'Work' })
+    );
+    expect(state.tasks[0].category).toBe('Work');
   });
 });

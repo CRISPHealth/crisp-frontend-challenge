@@ -2,6 +2,7 @@ import { createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
   tasks: [],
+  categories: ['No Category'],
   history: [],
   redoHistory: [],
 };
@@ -18,6 +19,7 @@ const tasksSlice = createSlice({
         id: crypto.randomUUID(),
         name: trimmed,
         completed: false,
+        category: 'No Category',
         createdAt: Date.now(),
         completedAt: null,
       };
@@ -51,6 +53,18 @@ const tasksSlice = createSlice({
       state.history.push({ type: 'delete', task: deletedTask, index });
       state.redoHistory = [];
     },
+    addCategory(state, action) {
+      const trimmed = action.payload.trim();
+      if (!trimmed || state.categories.includes(trimmed)) return;
+      state.categories.push(trimmed);
+    },
+    changeTaskCategory(state, action) {
+      const { id, category } = action.payload;
+      const task = state.tasks.find((t) => t.id === id);
+      if (task) {
+        task.category = category;
+      }
+    },
     undo(state) {
       if (state.history.length === 0) return;
 
@@ -77,5 +91,14 @@ const tasksSlice = createSlice({
   },
 });
 
-export const { addTask, toggleComplete, editTaskName, deleteTask, undo, redo } = tasksSlice.actions;
+export const {
+  addTask,
+  toggleComplete,
+  editTaskName,
+  deleteTask,
+  addCategory,
+  changeTaskCategory,
+  undo,
+  redo,
+} = tasksSlice.actions;
 export default tasksSlice.reducer;
