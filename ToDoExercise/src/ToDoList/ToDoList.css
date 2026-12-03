@@ -9,6 +9,7 @@
 .todo-form input {
   flex: 1;
   min-width: 0;
+  font-size: 1.25rem;
 }
 
 .todo-list {
