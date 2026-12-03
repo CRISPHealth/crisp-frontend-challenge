@@ -11,3 +11,10 @@
   align-items: center;
   gap: 24px;
 }
+
+.metrics-filter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}

@@ -66,9 +66,20 @@ export default function Task({
         ))}
       </select>
       <button type="button" onClick={handleEditToggle}>{isEditing ? 'Save' : 'Edit'}</button>
-      <button type="button" onClick={() => onToggleComplete(id)}>{completed ? 'Undo' : 'Complete'}
+      <button
+        type="button"
+        className="task-btn-complete"
+        onClick={() => onToggleComplete(id)}
+      >
+        {completed ? 'Undo' : 'Complete'}
       </button>
-      <button type="button" onClick={() => onDeleteTask(id)}>Delete</button>
+      <button
+        type="button"
+        className="task-btn-delete"
+        onClick={() => onDeleteTask(id)}
+      >
+        Delete
+      </button>
     </div >
   );
 }

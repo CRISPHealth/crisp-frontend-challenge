@@ -31,3 +31,13 @@
   width: 110px;
   text-align: center;
 }
+
+.task-btn-complete {
+  background-color: #2e7d32;
+  color: #ffffff;
+}
+
+.task-btn-delete {
+  background-color: #c62828;
+  color: #ffffff;
+}
