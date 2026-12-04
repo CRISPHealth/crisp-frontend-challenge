@@ -1,0 +1,59 @@
+.shell { width: min(52rem, calc(100% - 2rem)); margin-inline: auto; }
+.site-header { background: var(--surface); color: var(--text); border-bottom: 1px solid var(--border); }
+.header-content, .page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.site-header .header-content { min-height: 4.5rem; }
+.site-header .brand { font-weight: 800; font-size: 1.25rem; }
+nav { display: flex; gap: .5rem; }
+.site-header nav a { color: var(--secondary); border-radius: .5rem; }
+.site-header nav a[aria-current="page"] { background: var(--active-bg); color: var(--active-text); font-weight: 650; }
+main { padding-block: clamp(2rem, 6vw, 4rem); }
+.page-heading { margin-bottom: 1.25rem; }
+.page-heading .page-title { font-size: clamp(2rem, 5vw, 3.25rem); font-weight: 750; letter-spacing: -.045em; }
+.panel {
+  padding: clamp(1rem, 3vw, 1.5rem);
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+  border-radius: 1rem;
+}
+.task-form { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem .5rem; flex: 1; min-width: 0; }
+.task-form .task-input { flex: 1 1 10rem; min-width: 0; }
+.task-form .MuiOutlinedInput-root { color: var(--text); background: var(--input); border-radius: .5rem; }
+.task-form .MuiOutlinedInput-notchedOutline,
+.task-form .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline { border-color: var(--control-border); }
+.task-form .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline { border-color: var(--focus); }
+.task-form .MuiInputLabel-root { color: var(--secondary); }
+.task-form input::placeholder { color: var(--muted); opacity: 1; }
+.MuiButton-root { text-transform: none; border-radius: .5rem; white-space: nowrap; }
+.MuiButton-outlined { color: var(--button-text); border-color: var(--control-border); }
+.MuiButton-outlined:hover { background: var(--hover); border-color: var(--control-border); }
+.MuiButton-contained { background: var(--accent); color: var(--accent-text); }
+.MuiButton-contained:hover { background: var(--accent-hover); }
+.MuiButton-root.Mui-disabled { color: var(--muted); border-color: var(--border); }
+.MuiButton-contained.Mui-disabled { background: var(--hover); }
+.MuiButton-root.Mui-focusVisible, .task-row .MuiCheckbox-root.Mui-focusVisible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.task-list { margin: 1rem 0 0; }
+.task-list .task-row { gap: .5rem; padding-block: .75rem; border-top: 1px solid var(--divider); }
+.task-row .MuiCheckbox-root { padding: .25rem; color: var(--secondary); }
+.task-row .MuiCheckbox-root.Mui-checked { color: var(--accent); }
+.task-details { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.task-form .due-field { min-width: 0; }
+.task-form .task-category { flex: 1 1 10rem; min-width: 0; }
+.task-meta .category-badge { max-width: 100%; color: var(--active-text); background: var(--active-bg); }
+.task-meta { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; margin-top: .2rem; color: var(--muted); font-size: .875rem; }
+.task-meta .overdue-badge { color: var(--overdue-text); background: var(--overdue-bg); font-weight: 700; }
+.task-details .done { text-decoration: line-through; color: var(--muted); }
+.panel .empty { margin: 1rem 0 0; color: var(--muted); }
+.metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0; }
+.metrics dt { color: var(--secondary); font-weight: 650; }
+.metrics dd { margin: .5rem 0 0; font-size: clamp(1.6rem, 4vw, 2.5rem); font-weight: 750; }
+.metrics .metric-note { display: block; font-weight: 400; margin: .5rem 0 0; color: var(--muted); font-size: .875rem; }
+@media (max-width: 38rem) { .metrics { grid-template-columns: 1fr; } }
